@@ -1,0 +1,38 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:640px){ .row2 { grid-template-columns:1fr; } }
+.cols.calc > * { min-width:0; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 12px; }
+.lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.sub3 { font-size:1.02rem; margin:22px 0 10px; }
+.sub3 .hint { font-weight:400; font-size:.78rem; color:var(--ink-3); }
+.hint { font-size:.78rem; color:var(--ink-3); }
+.tablewrap { overflow-x:auto; }
+.btnrow.tight { margin-top:4px; }
+.btn.small { padding:5px 10px; font-size:.78rem; }
+.btn.danger { color:var(--bad); background:none; border:1px solid var(--line-2); }
+details.meta { margin-top:14px; }
+details.meta summary { cursor:pointer; font-weight:600; color:var(--ink-2); margin-bottom:10px; font-size:.9rem; }
+
+.stock td { vertical-align:middle; padding:6px 4px; }
+.stock input[type=checkbox] { width:18px; height:18px; accent-color:var(--tool); }
+.stock input.mini { width:6.5em; padding:6px 8px; font-size:.85rem; text-align:right; }
+.breakdown td.num { white-space:nowrap; }
+.breakdown td.num .hint.wrap { white-space:normal; display:inline-block; max-width:12em; }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:10px 0 14px; }
+.errors ul { margin:6px 0 0; padding-left:18px; }
+.warnings { font-size:.85rem; color:var(--warn); padding-left:18px; margin:12px 0 0; }
+.warnings:empty { display:none; }
+
+.options { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.opt { width:100%; text-align:left; font:inherit; cursor:pointer; padding:10px 12px; border-radius:9px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); display:flex; flex-direction:column; gap:2px; }
+.opt[aria-pressed=true] { border-color:var(--tool); background:color-mix(in srgb,var(--tool) 8%,var(--surface)); }
+.opt-l { font-weight:600; font-size:.88rem; }
+.opt-m { font-family:var(--mono); font-size:.76rem; color:var(--ink-3); }
+
+@media print {
+  .topbar, .hero, .cols.calc > section:first-child, .prose, .foot, .btnrow, .options, #copyMsg, #h-opts { display:none !important; }
+  .cols { display:block; padding:0; }
+  .sticky { position:static; border:none; }
+}

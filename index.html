@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Soil Health Card to fertilizer buy-list · Open MSME</title>
+  <meta name="description" content="Turn the N, P₂O₅ and K₂O on a Soil Health Card into how many bags of urea, DAP, SSP, MOP or complex fertilizer to buy for your plot, with substitution options and cost. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Soil Health Card to fertilizer buy-list · Open MSME">
+  <meta property="og:description" content="Card recommendation in kg/ha → bags of fertilizer to buy for your plot, with substitutes the dealer has in stock.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">SHC buy-list</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Agriculture · India</div>
+        <h1>Soil Health Card to fertilizer buy-list</h1>
+        <p class="lede">Type in the N, P₂O₅ and K₂O your Soil Health Card recommends and the size of your plot. Get how many bags of urea, DAP, SSP, MOP or a complex grade to buy, with substitutes from whatever your dealer has in stock.</p>
+        <div class="who">
+          <span class="pill">Farmers &amp; input dealers</span>
+          <span class="pill reg">Soil Health Card scheme</span>
+          <span class="pill reg">FCO grades</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-in">
+          <h2 id="h-in">From the card</h2>
+
+          <div class="row2">
+            <div class="field">
+              <label for="farmer">Farmer <span class="hint">optional</span></label>
+              <input type="text" id="farmer" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="crop">Crop <span class="hint">optional</span></label>
+              <input type="text" id="crop" maxlength="40" autocomplete="off" value="Paddy">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="basis-l">Card gives doses in</span>
+            <div class="seg" role="group" aria-labelledby="basis-l">
+              <button type="button" data-basis="ha" aria-pressed="true">kg per hectare</button>
+              <button type="button" data-basis="acre" aria-pressed="false">kg per acre</button>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div class="field">
+              <label for="n">N</label>
+              <div class="inp has-suf"><input type="text" id="n" inputmode="decimal" value="120"><span class="suf">kg</span></div>
+            </div>
+            <div class="field">
+              <label for="p">P₂O₅</label>
+              <div class="inp has-suf"><input type="text" id="p" inputmode="decimal" value="60"><span class="suf">kg</span></div>
+            </div>
+            <div class="field">
+              <label for="k">K₂O</label>
+              <div class="inp has-suf"><input type="text" id="k" inputmode="decimal" value="40"><span class="suf">kg</span></div>
+            </div>
+          </div>
+          <p class="fine">Use the nutrient (N, P₂O₅, K₂O) figures on the card for your crop and season, not the fertilizer quantities.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="area">Plot size</label>
+              <input type="text" id="area" inputmode="decimal" value="1">
+            </div>
+            <div class="field">
+              <label for="unit">Unit</label>
+              <select id="unit">
+                <option value="acre" selected>acre</option>
+                <option value="ha">hectare</option>
+                <option value="guntha">guntha (1/40 acre)</option>
+                <option value="cent">cent (1/100 acre)</option>
+                <option value="m2">square metre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="prefN">Top up N with</label>
+              <select id="prefN">
+                <option value="urea">Urea</option>
+                <option value="as">Ammonium sulphate</option>
+                <option value="can">CAN</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prefK">Top up K₂O with</label>
+              <select id="prefK">
+                <option value="mop">MOP</option>
+                <option value="sop">SOP</option>
+              </select>
+            </div>
+          </div>
+
+          <h3 class="sub3">What the dealer has</h3>
+          <p class="fine">Tick what is in stock. Grades are the nominal N-P₂O₅-K₂O % on the bag. Bag size and price come from your dealer, so check the bag. Saved in this browser only.</p>
+          <div class="tablewrap">
+            <table class="breakdown stock">
+              <thead><tr><th>Use</th><th>Fertilizer</th><th class="num">N-P-K %</th><th class="num">Bag kg</th><th class="num">₹ / bag</th></tr></thead>
+              <tbody id="stock"></tbody>
+            </table>
+          </div>
+
+          <details class="meta" id="customBox">
+            <summary>Add another grade</summary>
+            <div class="row2">
+              <div class="field"><label for="cName">Name</label><input type="text" id="cName" maxlength="40" placeholder="e.g. NPK 19-19-19"></div>
+              <div class="field"><label for="cBag">Bag kg</label><input type="text" id="cBag" inputmode="decimal" value="50"></div>
+            </div>
+            <div class="row3">
+              <div class="field"><label for="cN">N %</label><input type="text" id="cN" inputmode="decimal"></div>
+              <div class="field"><label for="cP">P₂O₅ %</label><input type="text" id="cP" inputmode="decimal"></div>
+              <div class="field"><label for="cK">K₂O %</label><input type="text" id="cK" inputmode="decimal"></div>
+            </div>
+            <div class="btnrow tight"><button class="btn ghost small" id="cAdd" type="button">Add grade</button></div>
+            <div class="errors" id="cErr" hidden></div>
+          </details>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-out" aria-live="polite">
+          <h2 id="h-out">Buy list</h2>
+          <div class="errors" id="errors" hidden></div>
+          <div id="result">
+            <div class="result-primary">
+              <div class="k" id="optK">—</div>
+              <div class="v" id="optV">—</div>
+              <div class="sub" id="optSub">—</div>
+            </div>
+            <div class="tablewrap">
+              <table class="breakdown">
+                <thead><tr><th>Fertilizer</th><th class="num">Needed</th><th class="num">Buy</th></tr></thead>
+                <tbody id="lines"></tbody>
+              </table>
+            </div>
+
+            <h3 class="sub3">Check against the card <span class="hint">kg per hectare</span></h3>
+            <table class="breakdown">
+              <thead><tr><th>Nutrient</th><th class="num">Card</th><th class="num">Supplied</th><th class="num">Difference</th></tr></thead>
+              <tbody id="check"></tbody>
+            </table>
+            <ul class="warnings" id="warn"></ul>
+
+            <h3 class="sub3" id="h-opts">Substitution options</h3>
+            <ol class="options" id="options"></ol>
+
+            <div class="btnrow">
+              <button class="btn primary" id="copy" type="button">Copy list</button>
+              <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+              <button class="btn ghost" id="reset" type="button">Reset</button>
+            </div>
+            <p class="fine" id="copyMsg" role="status"></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>A Soil Health Card gives the dose of each <strong>nutrient</strong> (N, P₂O₅, K₂O) for your crop. A bag of fertilizer only carries part of that. Urea is 46 % N, so 100 kg of urea gives 46 kg of N. To find the fertilizer weight, divide the nutrient dose by the bag's percentage, then multiply by your plot area in hectares.</p>
+        <p>For each <strong>complex or DAP</strong> grade in stock, the tool works out the largest amount you can use <strong>without going over any nutrient on the card</strong>. Straight fertilizers then make up the rest. SSP tops up P₂O₅, MOP (or SOP) tops up K₂O, and urea (or ammonium sulphate or CAN) tops up N, in that order. The nitrogen in DAP or a complex is counted, so you buy less urea. If no straight P fertilizer is in stock, the grade with the most P₂O₅ covers the gap. Any extra N it adds is shown, not hidden.</p>
+        <p>Each option is rounded up to <strong>whole bags</strong>, and the loose kilograms are shown for dealers who sell loose. Options that meet the whole card come first. After that, the cheapest comes first if you have entered prices, then the one with the fewest bags.</p>
+        <p><strong>Worked example:</strong> the card says 120 : 60 : 40 kg/ha and the plot is 1 acre (0.405 ha). Using straight fertilizers, you need 375 kg/ha of SSP (60 ÷ 16 %), 66.7 kg/ha of MOP (40 ÷ 60 %) and 260.9 kg/ha of urea (120 ÷ 46 %). For 1 acre that is 151.8 kg SSP (<strong>4 bags</strong> of 50 kg), 27 kg MOP (<strong>1 bag</strong>) and 105.6 kg urea (<strong>3 bags</strong> of 45 kg). With 10-26-26 the complex is limited by K₂O to 153.8 kg/ha. It brings 40 kg of P₂O₅, so SSP only needs to cover the other 20 kg. You need no MOP and less urea.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions and sources</summary>
+          <p>The <strong>Soil Health Card scheme</strong> (Government of India, Department of Agriculture &amp; Farmers Welfare) issues cards with soil test results and fertilizer recommendations. This tool only reads the N, P₂O₅ and K₂O figures you type in. It does not test soil or produce a recommendation.</p>
+          <p>Grades are the <strong>nominal nutrient contents</strong> of fertilizers specified under the <strong>Fertilizer (Control) Order, 1985 (FCO)</strong>, for example urea 46 % N, DAP 18-46-0, SSP 16 % P₂O₅, MOP 60 % K₂O. Always go by the grade printed on the bag you buy. Add any other grade under “Add another grade”.</p>
+          <p>Bag sizes are defaults: 45 kg for urea and 50 kg for the rest. Prices are left blank because they change and differ by place. Check the bag and the dealer's current MRP, and enter both.</p>
+          <p>Secondary nutrients (sulphur, calcium) and micronutrients (zinc, boron and others) on the card are not included in this calculation. Buy those as the card says.</p>
+          <p>Prices are held in whole paise and multiplied by whole bags, so totals are exact. Fertilizer weights are physical amounts and are rounded only for display.</p>
+        </details>
+
+        <div class="note">This is a buying aid, not agronomic advice. Split doses, timing and method of application should follow the card and your agriculture officer or KVK.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/shc.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

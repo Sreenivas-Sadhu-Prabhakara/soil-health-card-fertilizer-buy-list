@@ -1,0 +1,6 @@
+{
+  "name": "soil-health-card-fertilizer-buy-list",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
